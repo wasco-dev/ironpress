@@ -1,0 +1,24 @@
+package wasco-dev:ironpress;
+
+interface pdf {
+  variant error-codes {
+    parse-error,
+    css-error,
+    layout-error,
+    render-error,
+    font-error,
+    io-error,
+    security-error,
+  }
+
+  record conversion-error {
+    code: error-codes,
+    message: string,
+  }
+
+  html-to-pdf: func(html: string) -> result<list<u8>, conversion-error>;
+}
+
+world component {
+  export pdf;
+}

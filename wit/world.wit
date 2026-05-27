@@ -1,19 +1,14 @@
 package wasco-dev:ironpress;
 
 interface pdf {
-  variant error-codes {
-    parse-error,
-    css-error,
-    layout-error,
-    render-error,
-    font-error,
-    io-error,
-    security-error,
-  }
-
-  record conversion-error {
-    code: error-codes,
-    message: string,
+  variant conversion-error {
+    parse-error(string),
+    css-error(string),
+    layout-error(string),
+    render-error(string),
+    font-error(string),
+    io-error(string),
+    security-error(string),
   }
 
   html-to-pdf: func(html: string) -> result<list<u8>, conversion-error>;

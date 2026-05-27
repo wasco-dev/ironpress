@@ -5,33 +5,28 @@ This project builds a WebAssembly component that converts HTML text into PDF byt
 The component exposes a single WIT interface:
 
 ```wit
-package wasco-dev:ironpress;
+package wasco-dev:ironpress@0.1.0;
 
 interface pdf {
-  variant error-codes {
-    parse-error,
-    css-error,
-    layout-error,
-    render-error,
-    font-error,
-    io-error,
-    security-error,
-  }
-
-  record conversion-error {
-    code: error-codes,
-    message: string,
+  variant conversion-error {
+    parse-error(string),
+    css-error(string),
+    layout-error(string),
+    render-error(string),
+    font-error(string),
+    io-error(string),
+    security-error(string),
   }
 
   html-to-pdf: func(html: string) -> result<list<u8>, conversion-error>;
 }
 
-world component {
+world main {
   export pdf;
 }
 ```
 
-`html-to-pdf` accepts an HTML string and returns PDF bytes. Conversion failures are returned as structured `conversion-error` values that preserve Ironpress' error category and message.
+`html-to-pdf` accepts an HTML string and returns PDF bytes. Conversion failures are returned as a `conversion-error` variant that preserves Ironpress' error category, with the original error text carried as the variant payload.
 
 [ironpress]: https://crates.io/crates/ironpress
 
@@ -105,14 +100,12 @@ Failures are returned as:
 err(conversion-error)
 ```
 
-The `code` field is one of:
+Each variant case carries the original Ironpress error text as a `string`:
 
-- `parse-error`
-- `css-error`
-- `layout-error`
-- `render-error`
-- `font-error`
-- `io-error`
-- `security-error`
-
-The `message` field contains the original Ironpress error text.
+- `parse-error(string)`
+- `css-error(string)`
+- `layout-error(string)`
+- `render-error(string)`
+- `font-error(string)`
+- `io-error(string)`
+- `security-error(string)`

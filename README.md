@@ -2,31 +2,7 @@
 
 This project builds a WebAssembly component that converts HTML text into PDF bytes using [Ironpress][ironpress].
 
-The component exposes a single WIT interface:
-
-```wit
-package wasco-dev:ironpress@0.1.0;
-
-interface pdf {
-  variant conversion-error {
-    parse-error(string),
-    css-error(string),
-    layout-error(string),
-    render-error(string),
-    font-error(string),
-    io-error(string),
-    security-error(string),
-  }
-
-  html-to-pdf: func(html: string) -> result<list<u8>, conversion-error>;
-}
-
-world main {
-  export pdf;
-}
-```
-
-`html-to-pdf` accepts an HTML string and returns PDF bytes. Conversion failures are returned as a `conversion-error` variant that preserves Ironpress' error category, with the original error text carried as the variant payload.
+The function `html-to-pdf` accepts an HTML string and returns PDF bytes. Conversion failures are returned as a `conversion-error` variant that preserves Ironpress' error category, with the original error text carried as the variant payload.
 
 [ironpress]: https://crates.io/crates/ironpress
 

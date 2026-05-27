@@ -1,19 +1,28 @@
-package wasco-dev:ironpress;
+package wasco-dev:ironpress@0.1.0;
 
+/// PDF conversion interface for transforming HTML documents into PDF bytes.
 interface pdf {
-  variant conversion-error {
-    parse-error(string),
-    css-error(string),
-    layout-error(string),
-    render-error(string),
-    font-error(string),
-    io-error(string),
-    security-error(string),
-  }
+    /// Categorized error returned when HTML-to-PDF conversion fails.
+    variant conversion-error {
+        parse-error(string),
+        css-error(string),
+        layout-error(string),
+        render-error(string),
+        font-error(string),
+        io-error(string),
+        security-error(string),
+    }
 
-  html-to-pdf: func(html: string) -> result<list<u8>, conversion-error>;
+    /// Converts an HTML string into a PDF document.
+    ///
+    /// # Parameters
+    /// - html: Complete HTML document string to convert
+    ///
+    /// # Returns
+    /// Raw PDF bytes on success, or a categorized conversion-error on failure
+    html-to-pdf: func(html: string) -> result<list<u8>, conversion-error>;
 }
 
-world component {
-  export pdf;
+world main {
+    export pdf;
 }

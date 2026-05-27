@@ -5,21 +5,21 @@ mod bindings {
     export!(Component);
 }
 
+use bindings::exports::wasco_dev::ironpress::pdf::{ConversionError, Guest};
+
 struct Component;
 
-impl bindings::exports::wasco_dev::ironpress::pdf::Guest for Component {
+impl Guest for Component {
     fn html_to_pdf(html: String) -> Result<Vec<u8>, ConversionError> {
         convert_html_to_pdf(&html)
     }
 }
 
-use bindings::exports::wasco_dev::ironpress::pdf::ConversionError;
-
 fn convert_html_to_pdf(html: &str) -> Result<Vec<u8>, ConversionError> {
-    ironpress::html_to_pdf(html).map_err(error_code)
+    ironpress::html_to_pdf(html).map_err(map_ironpress_error_to_conversion_error)
 }
 
-fn error_code(error: ironpress::IronpressError) -> ConversionError {
+fn map_ironpress_error_to_conversion_error(error: ironpress::IronpressError) -> ConversionError {
     use ironpress::IronpressError::*;
 
     match error {
